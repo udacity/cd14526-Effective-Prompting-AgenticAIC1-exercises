@@ -4,8 +4,8 @@ from enum import Enum
 from IPython.display import Markdown, display
 
 class OpenAIModels(str, Enum):
-    GPT_4O_MINI = "gpt-4o-mini"
-    GPT_41_MINI = "gpt-4.1-mini"
+    GPT_6_LUNA = "gpt-6-luna"
+    GPT_61_TERRA = "gpt-6.1-terra"
 
 # Helper function to display responses as Markdown, horizontally
 def display_responses(*args):
@@ -22,13 +22,13 @@ def display_responses(*args):
     markdown_string += "</tr></table>"
     display(Markdown(markdown_string))
 
-def get_completion(system_prompt, user_prompt, model="gpt-4.1-mini", client = None):
+def get_completion(system_prompt, user_prompt, model="gpt-6-luna", client = None):
     """
     Function to get a completion from the OpenAI API.
     Args:
         system_prompt: The system prompt
         user_prompt: The user prompt
-        model: The model to use (default is gpt-4.1-mini)
+        model: The model to use (default is gpt-6-luna)
     Returns:
         The completion text
     """
@@ -39,7 +39,6 @@ def get_completion(system_prompt, user_prompt, model="gpt-4.1-mini", client = No
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            temperature=0.7,
         )
         return response.choices[0].message.content
     except Exception as e:
